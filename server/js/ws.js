@@ -257,6 +257,10 @@ WS.MultiVersionWebsocketServer = Server.extend({
 
     close: function (callback) {
         var self = this;
+        if (this._keepAliveTimer) {
+            clearInterval(this._keepAliveTimer);
+            this._keepAliveTimer = null;
+        }
         try {
             if (this._wss && this._wss.clients) {
                 this._wss.clients.forEach(function (client) {

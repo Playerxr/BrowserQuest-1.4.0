@@ -208,6 +208,11 @@ function main(config) {
         log.error('uncaughtException: ' + e.stack);
     });
 
+    process.on('unhandledRejection', function (reason) {
+        // Node 22 crashes on unhandled rejections (e.g. Firebase): log instead
+        log.error('unhandledRejection: ' + (reason && reason.stack ? reason.stack : reason));
+    });
+
     var shuttingDown = false;
     var shutdown = function () {
         if (shuttingDown) return;

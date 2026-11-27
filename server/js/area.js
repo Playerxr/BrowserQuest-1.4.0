@@ -28,6 +28,7 @@ var Area = cls.Class.extend({
 
     removeFromArea: function (entity) {
         var i = _.indexOf(_.pluck(this.entities, 'id'), entity.id);
+        if (i === -1) return;
         this.entities.splice(i, 1);
 
         if (this.isEmpty() && this.hasCompletelyRespawned && this.emptyCallback) {

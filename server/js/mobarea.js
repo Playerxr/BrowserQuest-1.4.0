@@ -38,7 +38,7 @@ var MobArea = Area.extend({
 
         this.removeFromArea(mob);
 
-        setTimeout(function () {
+        this._respawnTimer = setTimeout(function () {
             var pos = self._getRandomPositionInsideArea();
 
             mob.x = pos.x;
@@ -52,7 +52,10 @@ var MobArea = Area.extend({
     initRoaming: function (mob) {
         var self = this;
 
-        setInterval(function () {
+        if (this._roamTimer) clearInterval(this._roamTimer);
+        this._roamTimer = setInterval(function () {
+            // Rien a faire sans joueur dans le monde
+            if (self.world && self.world.playerCount === 0) return;
             var now = Date.now();
             _.each(self.entities, function (mob) {
                 var canRoam = (Utils.random(20) === 1);

@@ -312,3 +312,11 @@ test('Capacitor Haptics API triggers light vibration (LIGHT) on mobile touch att
     assert.equal(game.triggerAttackHaptic(), false);
     assert.equal(vibrations.length, 1);
 });
+
+test('server close() stops the keepalive timer', async t => {
+    const server = new WS.MultiVersionWebsocketServer(0, true);
+    await once(server._httpServer, 'listening');
+    assert.ok(server._keepAliveTimer);
+    await new Promise(resolve => server.close(resolve));
+    assert.equal(server._keepAliveTimer, null);
+});
